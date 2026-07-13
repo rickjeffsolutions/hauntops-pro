@@ -1,0 +1,127 @@
+# hauntops-pro .gitignore
+# started this file like 8 months ago and keep forgetting to add stuff
+# — Marcus keeps committing his .env again, this is why we have merge conflicts
+
+# compiled / build output
+dist/
+build/
+out/
+*.pyc
+__pycache__/
+*.pyo
+.cache/
+.parcel-cache/
+*.egg-info/
+*.egg
+
+# secrets — srsly do NOT commit these
+.env
+.env.local
+.env.*.local
+.env.production
+secrets.yml
+secrets.json
+config/credentials.yml
+# я уже говорил: не коммитить ключи
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+
+# vendor / deps
+node_modules/
+vendor/
+.venv/
+venv/
+env/
+
+# the november dead-season lock file
+# this gets generated every year around nov 3 when all the venues go dark
+# DO NOT COMMIT — it contains venue shutdown states and some billing stuff
+# TODO: ask Priya about moving this to s3 before next season (#441)
+season_lock.november
+.dead_season
+dead_season.lock
+offseason_state.json
+
+# logs — every single one
+*.log
+logs/
+haunt_runtime.log
+fog_machine_audit.log
+sensor_telemetry_*.log
+# el archivo de pánico de la noche de apertura, siempre enorme
+opening_night_panic.log
+
+# OS garbage
+.DS_Store
+.DS_Store?
+Thumbs.db
+ehthumbs.db
+desktop.ini
+._*
+
+# editors
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.classpath
+*.sublime-workspace
+
+# coverage / test artifacts
+coverage/
+.nyc_output/
+htmlcov/
+*.cover
+.pytest_cache/
+junit.xml
+test-results/
+
+# local dev overrides
+# Tomasz has a local override file he keeps almost committing, this is for him
+local_overrides.conf
+*.local.conf
+hauntops.local.yml
+
+# docker local stuff
+docker-compose.override.yml
+.docker/
+
+# database dumps — never again
+*.sql
+*.dump
+*.db-shm
+*.db-wal
+# except the seed file, keep that one
+!db/seeds/baseline.sql
+
+# terraform state (we use this for the sensor infra)
+.terraform/
+*.tfstate
+*.tfstate.backup
+*.tfvars
+# nicht committen, danke
+.terraform.lock.hcl
+
+# generated docs nobody reads
+docs/_build/
+site/
+.docusaurus/
+
+# misc runtime files
+*.pid
+*.sock
+*.tmp
+tmp/
+temp/
+.temp/
+
+# queue overflow files from the scare trigger system
+# these pile up if the websocket dies mid-queue — CR-2291
+trigger_queue_overflow_*.bin
+actor_queue_*.tmp
